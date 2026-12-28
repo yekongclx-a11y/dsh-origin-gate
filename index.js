@@ -47,6 +47,11 @@ export function apply(ctx, config = {}) {
   ctx.on('tools/result', (exec, result) => {
     const emails = waiting.get(exec.token);
     waiting.delete(exec.token);
-    if (emails && !result.isError) memory.add(emails);
+    if (!emails || result.isError) return;
+    try {
+      memory.add(emails);
+    } catch {
+      // The mail is already sent; failing to remember only means asking again.
+    }
   });
 }

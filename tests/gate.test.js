@@ -128,3 +128,10 @@ test('long junk text does not stall the check', () => {
   for (const junk of ['a'.repeat(1e6), 'a.'.repeat(5e5), `a@${'b-'.repeat(5e5)}`, 'AB12'.repeat(2.5e5), '1 '.repeat(5e5)]) extract(junk);
   assert.ok(performance.now() - started < 5000);
 });
+test('a memory file that cannot be written does not break the call', async () => {
+  const blocked = path.join(tempFile(), '..', 'file');
+  fs.writeFileSync(blocked, '');
+  const on = mount({ memoryFile: path.join(blocked, 'm.json') });
+  assert.equal(await step(on, mailTo('a@b.example'), false), 'ask');
+  assert.equal(await step(on, mailTo('a@b.example'), false), 'ask');
+});
