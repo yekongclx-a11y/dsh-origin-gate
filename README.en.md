@@ -14,7 +14,7 @@ Community plugin, not affiliated with DeepSeek.
 dsh plugin --profile web add github:yekongclx-a11y/dsh-origin-gate
 ```
 
-Restart the profile afterwards. Replace `web` with the profile you use.
+DSH installs plugins with pnpm, so `pnpm` must be on your PATH. Restart the profile afterwards. Replace `web` with the profile you use.
 
 ## Rules
 

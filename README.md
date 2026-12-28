@@ -14,7 +14,7 @@
 dsh plugin --profile web add github:yekongclx-a11y/dsh-origin-gate
 ```
 
-重启对应的 profile 后生效。把 `web` 换成你使用的 profile 名称。
+安装由 DSH 调用 pnpm 完成，需先确保 `pnpm` 可用。重启对应的 profile 后生效。把 `web` 换成你使用的 profile 名称。
 
 ## 判定规则
 
