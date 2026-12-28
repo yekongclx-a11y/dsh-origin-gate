@@ -1,0 +1,3 @@
+- insert:
+    - id: origin-gate
+      name: 'dsh-origin-gate'

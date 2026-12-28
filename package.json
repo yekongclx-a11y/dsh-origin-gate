@@ -1,0 +1,39 @@
+{
+  "name": "dsh-origin-gate",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin that requires approval before paying or mailing a destination the user never mentioned.",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "security",
+    "prompt-injection"
+  ],
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yekongclx-a11y/dsh-origin-gate.git"
+  }
+}
